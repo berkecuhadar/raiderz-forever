@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Raiderz Forever">
+  <rect width="64" height="64" rx="14" fill="#1a1d23"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#2d323b" stroke-width="3"/>
+  <!-- R: stem, bowl and a leg that ends in a loop -->
+  <path d="M22 47V17h12.5a10 10 0 0 1 0 20H22" fill="none" stroke="#8db3d9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 37l10 10" fill="none" stroke="#8db3d9" stroke-width="6" stroke-linecap="round"/>
+</svg>
