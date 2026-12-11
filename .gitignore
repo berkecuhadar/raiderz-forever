@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+simsar_forever/web/static/
+
+# Local data and config
+/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+config.yaml
+recipes.yaml
+/groups.yaml
+*.log
+
+# Old prototype and planning notes, kept outside the repo
+forever_market/
+dolist.md
+
+# Editors, tools, OS
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
