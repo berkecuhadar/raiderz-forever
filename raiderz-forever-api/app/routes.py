@@ -181,7 +181,7 @@ def _require_admin(token: str | None) -> None:
         raise HTTPException(status_code=401, detail="Invalid admin token")
 
 
-@router.get("/api/forever/health")
+@router.api_route("/api/forever/health", methods=["GET", "HEAD"])
 async def health_check():
     return {"status": "ok"}
 

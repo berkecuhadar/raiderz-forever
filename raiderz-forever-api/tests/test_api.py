@@ -200,3 +200,8 @@ def test_http_layer(monkeypatch):
     assert c.post("/api/forever/guild/sync-auto", params={"region": "eu", "guildSlug": "g"}).status_code == 403
     assert c.options("/api/forever/leaderboard", headers={"Origin": "https://evil.com", "Access-Control-Request-Method": "GET"}).headers.get("access-control-allow-origin") is None
     ratelimit.limiter._hits.clear()
+
+
+def test_health_accepts_head_for_uptime_monitors(client):
+    assert client.get("/api/forever/health").status_code == 200
+    assert client.head("/api/forever/health").status_code == 200
