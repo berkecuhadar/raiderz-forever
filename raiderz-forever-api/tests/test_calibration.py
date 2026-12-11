@@ -76,7 +76,6 @@ def test_small_populations_stay_near_the_prior():
     few = population()[:5]
     result = cal.compute_calibration(few)  # below min_samples
     assert result["targets"] == {} and result["role_scales"] == {}
-    assert result["target_ilvl"] == ss.load_forever_table()["gear"]["target_ilvl"]
 
 
 def test_calibration_changes_the_fingerprint_and_scores():

@@ -522,14 +522,6 @@ select:focus-visible {
   color: var(--muted);
 }
 
-.tt-ilvl {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-  margin-bottom: 2px;
-}
-
 .tt-slot {
   display: flex;
   justify-content: space-between;

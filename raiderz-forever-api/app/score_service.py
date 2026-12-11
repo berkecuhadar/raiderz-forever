@@ -1,10 +1,9 @@
 """Raiderz Score for WoW: Forever.
 
-    score = reference * (stat_share * S + gear_share * G) * E * L * scale
+    score = reference * S * E * L * scale
 
 S  Stat power. Weighted mean of min-saturating ratios stat/target, weights follow the
    spec's priority list (geometric decay by rank, ties share a rank).
-G  Gear power. Item-level based, slot weighted, plus a small enchant coverage term.
 E  Cap efficiency. Product of the real damage / survival lost to missing hit,
    expertise and defense. Going over a cap earns nothing.
 L  Level factor, (level / 60) ** level_exponent.
@@ -13,7 +12,7 @@ A level-60 character at every target with every cap met scores exactly `referenc
 (1000). Overflow past a target is allowed but saturates (see _soft).
 
 compute_breakdown() returns every term so the UI can show where points come from;
-the points of all stats plus gear add up to the score.
+the points of all stats add up to the score. Item level and gear are not scored.
 """
 
 import hashlib
@@ -32,13 +31,10 @@ _API_ROOT = Path(__file__).resolve().parent
 _DEFAULT_TABLE = _API_ROOT / "config" / "forever_table.json"
 
 _MODEL_DEFAULTS: dict[str, float] = {
-    "stat_share": 0.6,
-    "gear_share": 0.4,
     "rank_decay": 0.82,
     "overflow_softness": 0.35,
     "level_exponent": 1.2,
     "defense_floor": 0.6,
-    "enchant_share": 0.08,
     "reference_score": 1000.0,
 }
 
@@ -47,7 +43,6 @@ _FALLBACK_TABLE: dict[str, Any] = {
     "patches": {},
     "model": {},
     "targets": {},
-    "gear": {},
     "role_profiles": {},
     "class_defaults": {},
     "classes": {},
@@ -58,7 +53,6 @@ _table_cache: tuple[str, float, dict[str, Any]] | None = None
 
 # Learned from the stored population (see app/calibration.py). Layered over the table:
 #   targets      stat id -> target, replaces table["targets"] per stat
-#   target_ilvl  replaces table["gear"]["target_ilvl"]
 #   role_scales  role -> multiplier that lines every role up on the same scale
 _calibration: dict[str, Any] = {}
 
@@ -301,54 +295,6 @@ def _default_profile(table: dict[str, Any], class_name: str) -> tuple[str, dict[
 # --------------------------------------------------------------------------- scoring
 
 
-def _gear_term(
-    equipment: list[dict[str, Any]], table: dict[str, Any], level_ratio: float, softness: float,
-    enchant_share: float, target_ilvl_override: float | None = None,
-) -> dict[str, Any]:
-    gear = table.get("gear") or {}
-    slot_weights: dict[str, float] = gear.get("slot_weights") or {}
-    optional = set(gear.get("optional_slots") or [])
-    enchantable = set(gear.get("enchantable_slots") or [])
-    by_quality: dict[str, float] = gear.get("ilvl_by_quality") or {}
-    base_ilvl = float(target_ilvl_override or gear.get("target_ilvl", 70))
-    target_ilvl = max(base_ilvl * max(level_ratio, 0.1), 5.0)
-
-    equipped = {str(it.get("slot")): it for it in equipment if it.get("slot")}
-    total_weight = 0.0
-    weighted = 0.0
-    ilvls: list[float] = []
-    estimated_items = 0
-
-    for slot, weight in slot_weights.items():
-        item = equipped.get(slot)
-        if item is None and slot in optional:
-            continue  # two-handers / non-ranged classes are not penalised
-        total_weight += weight
-        if item is None:
-            continue
-        ilvl = item.get("itemLevel")
-        if not isinstance(ilvl, (int, float)) or ilvl <= 0:
-            ilvl = by_quality.get(str(item.get("quality") or "").upper(), 15)
-            estimated_items += 1
-        ilvls.append(float(ilvl))
-        weighted += weight * _soft(float(ilvl) / target_ilvl, softness)
-
-    ilvl_part = weighted / total_weight if total_weight else 0.0
-
-    enchant_slots = [equipped[s] for s in enchantable if s in equipped]
-    enchanted = sum(1 for it in enchant_slots if it.get("enchantments"))
-    coverage = enchanted / len(enchant_slots) if enchant_slots else 0.0
-
-    return {
-        "ratio": (1 - enchant_share) * ilvl_part + enchant_share * coverage,
-        "avgIlvl": round(sum(ilvls) / len(ilvls), 1) if ilvls else 0.0,
-        "enchantCoverage": round(coverage, 3),
-        "estimated": estimated_items > 0,
-        "estimatedItems": estimated_items,
-        "equippedSlots": len(ilvls),
-    }
-
-
 def _evaluate(
     spec_key: str | None,
     profile: dict[str, Any],
@@ -418,14 +364,7 @@ def _evaluate(
             e["effective"] = 0.0
     stat_power = sum(e["weight"] * e["effective"] for e in entries)
 
-    # -- gear --------------------------------------------------------------
-    gear = _gear_term(
-        equipment, table, level_ratio, softness, float(model["enchant_share"]),
-        _calibration.get("target_ilvl"),
-    )
-
-    stat_share = float(model["stat_share"]) if available else 0.0
-    gear_share = 1.0 - stat_share if not available else float(model["gear_share"])
+    stat_share = 1.0 if available else 0.0
 
     # -- caps --------------------------------------------------------------
     efficiency = 1.0
@@ -463,12 +402,8 @@ def _evaluate(
     scale = reference * efficiency * level_factor * score_scale * role_scale
     for e in entries:
         e["points"] = round(scale * stat_share * e["weight"] * e["effective"], 1)
-    gear_points = scale * gear_share * gear["ratio"]
-    gear["points"] = round(gear_points, 1)
 
-    raw_total = reference * level_factor * score_scale * role_scale * (
-        stat_share * stat_power + gear_share * gear["ratio"]
-    )
+    raw_total = reference * level_factor * score_scale * role_scale * stat_share * stat_power
     score = round(raw_total * efficiency, 1)
 
     return {
@@ -502,7 +437,6 @@ def _evaluate(
             "setup": weapon_setup,
             "dps": None if weapon_dps is None else round(weapon_dps, 2),
         },
-        "gear": gear,
     }
 
 

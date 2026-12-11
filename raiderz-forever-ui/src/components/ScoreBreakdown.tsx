@@ -59,9 +59,6 @@ export const ScoreBreakdown: React.FC<ScoreBreakdownProps> = ({ breakdown }) => 
       </header>
 
       {!breakdown.specMatched && <p className="notice">{s.noticeSpec}</p>}
-      {breakdown.gear.estimated && (
-        <p className="notice">{s.noticeGearEstimated(breakdown.gear.estimatedItems)}</p>
-      )}
       {!breakdown.statsAvailable && <p className="notice">{s.noticeNoStats}</p>}
 
       <table className="score-table">
@@ -75,18 +72,6 @@ export const ScoreBreakdown: React.FC<ScoreBreakdownProps> = ({ breakdown }) => 
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <th scope="row">
-              {s.gear}
-              <small>{s.gearDetail(breakdown.gear.avgIlvl, Math.round(breakdown.gear.enchantCoverage * 100))}</small>
-            </th>
-            <td className="num">{formatNumber(breakdown.gear.avgIlvl, 1)}</td>
-            <td className="num hide-sm">–</td>
-            <td className="meter-col">
-              <Meter ratio={breakdown.gear.ratio} />
-            </td>
-            <td className="num strong">{formatNumber(breakdown.gear.points, 1)}</td>
-          </tr>
           {breakdown.stats.map((stat) => (
             <tr key={stat.id} className={stat.available ? undefined : 'dim'}>
               <th scope="row">

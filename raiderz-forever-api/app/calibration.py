@@ -58,7 +58,6 @@ def compute_calibration(
     """Pure function of the stored rows; does not touch the active calibration."""
     table = ss.load_forever_table()
     prior_targets: dict[str, float] = table.get("targets") or {}
-    prior_ilvl = float((table.get("gear") or {}).get("target_ilvl", 70))
 
     previous = ss.get_calibration()
     ss.set_calibration({})  # measure against the raw table, not against an older calibration
@@ -66,15 +65,12 @@ def compute_calibration(
         eligible = [r for r in rows if int(r["level"] or 0) >= min_level]
 
         samples: dict[str, list[float]] = defaultdict(list)
-        ilvls: list[float] = []
         for row in eligible:
             stats, equipment = _parse(row)
             res = ss.compute_breakdown(row["class_name"], row["spec_name"], int(row["level"]), stats, equipment)
             for stat in res["stats"]:
                 if stat["value"] is not None and stat["value"] > 0:
                     samples[stat.get("targetKey", stat["id"])].append(stat["value"])
-            if res["gear"]["avgIlvl"] and not res["gear"]["estimated"]:
-                ilvls.append(res["gear"]["avgIlvl"])
 
         targets: dict[str, float] = {}
         report: dict[str, Any] = {}
@@ -89,12 +85,8 @@ def compute_calibration(
             report[stat_id] = {"n": len(values), "observed": round(observed, 1), "prior": prior,
                                "target": targets[stat_id], "used": "blend"}
 
-        target_ilvl = prior_ilvl
-        if len(ilvls) >= min_samples:
-            target_ilvl = round(blend(percentile(ilvls, pct), len(ilvls), prior_ilvl, k), 1)
-
         # Step 3: with the new targets in place, align the roles.
-        candidate = {"targets": targets, "target_ilvl": target_ilvl}
+        candidate = {"targets": targets}
         ss.set_calibration(candidate)
         by_role: dict[str, list[float]] = defaultdict(list)
         reference = float((table.get("model") or {}).get("reference_score", 1000.0))
@@ -118,7 +110,6 @@ def compute_calibration(
 
     return {
         "targets": targets,
-        "target_ilvl": target_ilvl,
         "role_scales": role_scales,
         "meta": {
             "characters": len(eligible),

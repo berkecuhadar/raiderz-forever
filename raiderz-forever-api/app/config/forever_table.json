@@ -9,13 +9,10 @@
   },
 
   "model": {
-    "stat_share": 0.6,
-    "gear_share": 0.4,
     "rank_decay": 0.82,
     "overflow_softness": 0.35,
     "level_exponent": 1.2,
     "defense_floor": 0.6,
-    "enchant_share": 0.08,
     "reference_score": 1000.0
   },
 
@@ -46,21 +43,6 @@
   "weapons": {
     "_note": "Off-hand swings deal half damage in the base game, hence the factor.",
     "offhand_factor": 0.5
-  },
-
-  "gear": {
-    "target_ilvl": 70,
-    "ilvl_by_quality": {
-      "POOR": 5, "COMMON": 15, "UNCOMMON": 35, "RARE": 50, "EPIC": 66, "LEGENDARY": 80
-    },
-    "slot_weights": {
-      "HEAD": 1.0, "NECK": 0.6, "SHOULDER": 0.8, "BACK": 0.5, "CHEST": 1.0,
-      "WRIST": 0.5, "HANDS": 0.8, "WAIST": 0.7, "LEGS": 1.0, "FEET": 0.7,
-      "FINGER_1": 0.6, "FINGER_2": 0.6, "TRINKET_1": 0.9, "TRINKET_2": 0.9,
-      "MAIN_HAND": 1.5, "OFF_HAND": 0.8, "RANGED": 0.6
-    },
-    "optional_slots": ["OFF_HAND", "RANGED"],
-    "enchantable_slots": ["HEAD", "SHOULDER", "BACK", "CHEST", "WRIST", "HANDS", "LEGS", "FEET", "MAIN_HAND"]
   },
 
   "role_profiles": {

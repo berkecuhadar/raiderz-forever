@@ -203,13 +203,6 @@ async def ensure_schema(client: TursoHttpClient) -> None:
                     url TEXT NOT NULL
                 )
                 """,
-                # Item levels never change for an item id, so they are fetched once.
-                """
-                CREATE TABLE IF NOT EXISTS item_levels (
-                    item_id INTEGER PRIMARY KEY,
-                    level INTEGER NOT NULL
-                )
-                """,
                 # Locks, sync cursors and model markers used to live in asset_icons.
                 """
                 CREATE TABLE IF NOT EXISTS kv_store (

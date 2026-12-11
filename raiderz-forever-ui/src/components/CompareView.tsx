@@ -178,7 +178,6 @@ export const CompareView: React.FC<CompareViewProps> = ({ region, a, b, onClose,
         <span className={`tt-q-${(item.quality || 'common').toLowerCase()}`}>{item.name}</span>
         <small>
           {[
-            typeof item.itemLevel === 'number' ? `ilvl ${item.itemLevel}` : '',
             typeof item.weaponDps === 'number' ? `${item.weaponDps.toFixed(1)} DPS` : '',
           ]
             .filter(Boolean)
@@ -257,15 +256,11 @@ export const CompareView: React.FC<CompareViewProps> = ({ region, a, b, onClose,
               lead={leader(-A.rankings.global.rank, -B.rankings.global.rank)} />
             {ba && bb && (
               <>
-                <Row label={c.rowAvgIlvl} a={num(ba.gear.avgIlvl, 1)} b={num(bb.gear.avgIlvl, 1)}
-                  delta={diff(ba.gear.avgIlvl, bb.gear.avgIlvl)} lead={leader(ba.gear.avgIlvl, bb.gear.avgIlvl)} />
                 <Row
                   label={c.rowWeapon}
                   a={ba.weapon?.setup ? t.score.weaponSetups[ba.weapon.setup] : '–'}
                   b={bb.weapon?.setup ? t.score.weaponSetups[bb.weapon.setup] : '–'}
                 />
-                <Row label={c.rowGearPoints} a={num(ba.gear.points, 1)} b={num(bb.gear.points, 1)}
-                  delta={diff(ba.gear.points, bb.gear.points)} lead={leader(ba.gear.points, bb.gear.points)} />
                 <Row label={c.rowCapEfficiency} a={`${num(ba.capEfficiency * 100, 1)}%`} b={`${num(bb.capEfficiency * 100, 1)}%`}
                   delta={diff(ba.capEfficiency * 100, bb.capEfficiency * 100)} lead={leader(ba.capEfficiency, bb.capEfficiency)} />
                 <Row label={c.rowLevelFactor} a={`×${ba.levelFactor.toFixed(2)}`} b={`×${bb.levelFactor.toFixed(2)}`} />
@@ -328,8 +323,7 @@ export const CompareView: React.FC<CompareViewProps> = ({ region, a, b, onClose,
               const ia = itemOf(ca, slot);
               const ib = itemOf(cb, slot);
               return (
-                <Row key={slot} label={slotLabel(slot, ia ?? ib)} a={itemCell(ia)} b={itemCell(ib)}
-                  delta={diff(ia?.itemLevel, ib?.itemLevel, 0)} lead={leader(ia?.itemLevel, ib?.itemLevel)} />
+                <Row key={slot} label={slotLabel(slot, ia ?? ib)} a={itemCell(ia)} b={itemCell(ib)} />
               );
             })}
           </tbody>

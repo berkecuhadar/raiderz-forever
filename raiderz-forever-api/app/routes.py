@@ -6,7 +6,6 @@ import time
 from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Query
 from app.db import ensure_schema, get_db_client
 from app import score_service
-from app.asset_service import ITEM_SCHEMA
 from app.calibration import compute_calibration, load_rows, save_calibration
 from app.score_service import compute_breakdown, get_active_patch
 from app.sync_service import (
@@ -182,15 +181,6 @@ def _require_admin(token: str | None) -> None:
         raise HTTPException(status_code=401, detail="Invalid admin token")
 
 
-def _lacks_item_levels(row: dict) -> bool:
-    """True for rows stored before item levels were fetched (older item schema)."""
-    try:
-        items = json.loads(row.get("equipment_json") or "[]")
-    except ValueError:
-        return False
-    return any(isinstance(it, dict) and int(it.get("schema") or 1) < ITEM_SCHEMA for it in items)
-
-
 @router.get("/api/forever/health")
 async def health_check():
     return {"status": "ok"}
@@ -221,10 +211,7 @@ async def get_character_endpoint(
         is_fresh = bool(
             row and (time.time() * 1000 - int(row.get("updated_at") or 0)) < FORCE_REFRESH_MIN_SEC * 1000
         )
-        # Rows stored before item levels were captured are upgraded the next time
-        # someone looks at them, so nobody has to press Refresh to get exact gear.
-        needs_upgrade = bool(row and not is_fresh and _lacks_item_levels(row))
-        if not row or ((force_refresh or needs_upgrade) and not is_fresh):
+        if not row or (force_refresh and not is_fresh):
             try:
                 # If Blizzard no longer has it, keep serving the stored copy.
                 row = await sync_single_character(db_client, reg, slug) or row

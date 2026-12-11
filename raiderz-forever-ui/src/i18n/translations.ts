@@ -90,8 +90,6 @@ export interface TranslationDictionary {
     rowRole: string;
     rowLevel: string;
     rowRank: string;
-    rowAvgIlvl: string;
-    rowGearPoints: string;
     rowWeapon: string;
     rowCapEfficiency: string;
     rowLevelFactor: string;
@@ -104,8 +102,6 @@ export interface TranslationDictionary {
     levelFactor: string;
     capEfficiency: string;
     lostToCaps: string;
-    gear: string;
-    gearDetail: (avgIlvl: number, enchantPct: number) => string;
     colStat: string;
     colValue: string;
     colTarget: string;
@@ -117,10 +113,8 @@ export interface TranslationDictionary {
     historyTitle: string;
     historyEmpty: string;
     noticeSpec: string;
-    noticeGearEstimated: (count: number) => string;
     noticeNoStats: string;
     weaponSetups: Record<string, string>;
-    itemLevel: string;
     statNames: Record<string, string>;
   };
   loadingScreen: {
@@ -210,7 +204,7 @@ export const translations: Record<Locale, TranslationDictionary> = {
       patchLabel: 'Patch',
       howToCalculate: 'How to calculate',
       formulaTitle: 'Raiderz Score Formula',
-      formulaText: 'Score = 1000 × (0.6·Stats + 0.4·Gear) × CapEfficiency × (Level/60)^1.2',
+      formulaText: 'Score = 1000 × Stats × CapEfficiency × (Level/60)^1.2',
       formulaDescription:
         '1000 is a level 60 character at every stat target with all caps met. Missing hit or expertise costs exactly that share of damage.',
     },
@@ -235,8 +229,6 @@ export const translations: Record<Locale, TranslationDictionary> = {
       rowRole: 'Role',
       rowLevel: 'Level',
       rowRank: 'Global rank',
-      rowAvgIlvl: 'Avg item level',
-      rowGearPoints: 'Points from gear',
       rowWeapon: 'Weapon setup',
       rowCapEfficiency: 'Cap efficiency',
       rowLevelFactor: 'Level factor',
@@ -250,8 +242,6 @@ export const translations: Record<Locale, TranslationDictionary> = {
       levelFactor: 'Level factor',
       capEfficiency: 'Cap efficiency',
       lostToCaps: 'Lost to caps',
-      gear: 'Gear',
-      gearDetail: (ilvl, pct) => `Avg item level ${ilvl} · ${pct}% enchanted`,
       colStat: 'Stat',
       colValue: 'Value',
       colTarget: 'Target',
@@ -264,16 +254,13 @@ export const translations: Record<Locale, TranslationDictionary> = {
       historyEmpty: 'History builds up as the character is refreshed.',
       noticeSpec:
         'Spec could not be recognised, so a generic profile for the class is used. Treat the score as an estimate.',
-      noticeGearEstimated: (n) =>
-        `Item level is unavailable for ${n} ${n === 1 ? 'item' : 'items'}, so ${n === 1 ? 'it is' : 'they are'} estimated from item quality.`,
-      noticeNoStats: 'Blizzard did not report stats, so only gear counts.',
+      noticeNoStats: 'Blizzard did not report stats, so no score can be computed.',
       weaponSetups: {
         two_hand: 'Two-handed',
         dual_wield: 'Dual wield',
         one_hand: 'One-handed',
         ranged: 'Ranged',
       },
-      itemLevel: 'Item Level',
       statNames: {
         spell_power: 'Spell Power',
         healing_power: 'Healing Power',
@@ -384,7 +371,7 @@ export const translations: Record<Locale, TranslationDictionary> = {
       patchLabel: 'Patch',
       howToCalculate: 'Nasıl hesaplanır',
       formulaTitle: 'Raiderz Score Formülü',
-      formulaText: 'Score = 1000 × (0.6·Stat + 0.4·Gear) × CapVerimi × (Seviye/60)^1.2',
+      formulaText: 'Score = 1000 × Stat × CapVerimi × (Seviye/60)^1.2',
       formulaDescription:
         "1000 puan: 60. seviye, tüm stat hedeflerinde ve tüm cap'ler dolu karakter. Eksik hit veya expertise, hasarın tam o oranını götürür.",
     },
@@ -409,8 +396,6 @@ export const translations: Record<Locale, TranslationDictionary> = {
       rowRole: 'Rol',
       rowLevel: 'Seviye',
       rowRank: 'Global sıra',
-      rowAvgIlvl: 'Ort. item level',
-      rowGearPoints: 'Ekipmandan gelen puan',
       rowWeapon: 'Silah düzeni',
       rowCapEfficiency: 'Cap verimi',
       rowLevelFactor: 'Seviye çarpanı',
@@ -424,8 +409,6 @@ export const translations: Record<Locale, TranslationDictionary> = {
       levelFactor: 'Seviye çarpanı',
       capEfficiency: 'Cap verimi',
       lostToCaps: "Cap'ten kaybedilen",
-      gear: 'Ekipman',
-      gearDetail: (ilvl, pct) => `Ort. item level ${ilvl} · %${pct} enchant`,
       colStat: 'Stat',
       colValue: 'Değer',
       colTarget: 'Hedef',
@@ -438,16 +421,13 @@ export const translations: Record<Locale, TranslationDictionary> = {
       historyEmpty: 'Karakter yenilendikçe geçmiş oluşur.',
       noticeSpec:
         'Spec tanınamadı, sınıfa özel genel bir profil kullanıldı. Skoru tahmini kabul et.',
-      noticeGearEstimated: (n) =>
-        `${n} parçanın item level bilgisi alınamadı, kaliteye göre tahmin edildi.`,
-      noticeNoStats: 'Blizzard stat bildirmedi, sadece ekipman sayıldı.',
+      noticeNoStats: 'Blizzard stat bildirmedi, skor hesaplanamadı.',
       weaponSetups: {
         two_hand: 'İki el',
         dual_wield: 'Çift silah',
         one_hand: 'Tek el',
         ranged: 'Menzilli',
       },
-      itemLevel: 'Item Level',
       statNames: {
         spell_power: 'Spell Power',
         healing_power: 'Healing Power',

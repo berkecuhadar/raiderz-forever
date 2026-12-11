@@ -8,7 +8,6 @@ export interface EquippedItem {
   slotName?: string;
   name: string;
   quality?: string;
-  itemLevel?: number | null;
   inventoryType?: string | null;
   /** Tooltip type line, e.g. "Two-Hand Polearm" or "Shield". */
   itemType?: string | null;
@@ -100,16 +99,6 @@ export interface ScoreBreakdown {
   stats: BreakdownStat[];
   caps: BreakdownCap[];
   weapon?: { setup: WeaponSetup | null; dps: number | null };
-  gear: {
-    ratio: number;
-    points: number;
-    avgIlvl: number;
-    enchantCoverage: number;
-    estimated: boolean;
-    /** Items whose level could not be fetched and was estimated from quality. */
-    estimatedItems: number;
-    equippedSlots: number;
-  };
 }
 
 export interface CharacterApiResponse {

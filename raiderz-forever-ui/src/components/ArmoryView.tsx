@@ -389,11 +389,6 @@ export const ArmoryView: React.FC<ArmoryViewProps> = ({
                 {t.common.rarityPrefix}: {(item.quality || t.common.defaultQuality).toUpperCase()}
               </span>
             </div>
-            {typeof item.itemLevel === 'number' && (
-              <div className="tt-ilvl">
-                {t.score.itemLevel} {item.itemLevel}
-              </div>
-            )}
             <div className="tt-slot">
               <span>{item.slotName || slotKey}</span>
               {item.itemType && <span>{item.itemType}</span>}

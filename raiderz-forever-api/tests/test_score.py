@@ -74,7 +74,7 @@ def test_over_cap_earns_nothing():
 
 def test_points_add_up_to_score():
     r = score(stats=warrior_stats(melee_hit={"value": 5.0}, strength={"effective": 150}))
-    total = sum(s["points"] for s in r["stats"]) + r["gear"]["points"]
+    total = sum(s["points"] for s in r["stats"])
     assert total == pytest.approx(r["score"], abs=1.0)
 
 
@@ -105,27 +105,14 @@ def test_unreported_stats_are_not_penalised():
     assert strength["available"] is False and strength["points"] == 0
 
 
-def test_no_stats_at_all_falls_back_to_gear_only():
+def test_no_stats_at_all_scores_zero():
     r = score(stats={}, equipment=gear(weapon_dps=None))
-    assert r["statsAvailable"] is False
-    assert r["score"] > 0
-    assert r["gear"]["points"] == pytest.approx(r["score"], abs=0.2)
-
-
-def test_item_quality_is_the_fallback_when_item_level_is_missing():
-    items = [{**it, "itemLevel": None} for it in gear()]
-    r = score(equipment=items)
-    assert r["gear"]["estimated"] is True
-    assert 0 < r["score"] < 1000
+    assert r["statsAvailable"] is False and r["score"] == 0
 
 
 def test_empty_optional_slots_are_not_penalised():
     with_oh = gear() + [{"slot": "OFF_HAND", "quality": "EPIC", "itemLevel": 70, "enchantments": []}]
     assert score(equipment=gear())["score"] == pytest.approx(score(equipment=with_oh)["score"], abs=1.0)
-
-
-def test_unequipped_required_slot_hurts():
-    assert score(equipment=gear()[:-3])["score"] < score()["score"]
 
 
 # ---- spec resolution -----------------------------------------------------
@@ -253,10 +240,10 @@ def test_each_setup_is_scored_against_its_own_target():
     assert next(s for s in shield["stats"] if s["id"] == "weapon_dps")["ratio"] > 0.95
 
 
-def test_shirt_tabard_and_ammo_never_count():
+def test_item_level_and_enchants_do_not_affect_score():
     base = score()
-    cosmetic = gear() + [{"slot": s, "quality": "POOR", "itemLevel": 1, "enchantments": []}
-                         for s in ("SHIRT", "TABARD", "AMMO")]
-    r = score(equipment=cosmetic)
-    assert r["score"] == base["score"] and r["gear"]["avgIlvl"] == base["gear"]["avgIlvl"]
-    assert r["gear"]["equippedSlots"] == base["gear"]["equippedSlots"]
+    other = score(equipment=gear(ilvl=1, enchanted=False))
+    assert other["score"] == base["score"]
+    assert "gear" not in base
+
+
