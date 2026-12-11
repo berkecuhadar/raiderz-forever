@@ -103,7 +103,7 @@ The UI is static and works on GitHub Pages (it uses hash routes, so refreshing i
 - Set `TRUST_PROXY=1` on a host that sits behind a proxy.
 - `GET /api/forever/health` is a cheap endpoint for uptime checks.
 
-`base` in `raiderz-forever-ui/vite.config.ts` is `/raiderz-forever/` for production builds. Change it if the repository has another name.
+The UI is built for the root of a domain (custom domain). To serve it from `github.io/<repo>/` instead, build with `VITE_BASE=/<repo>/`.
 
 ## Contributing
 
