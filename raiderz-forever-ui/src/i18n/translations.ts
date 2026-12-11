@@ -140,7 +140,7 @@ export const translations: Record<Locale, TranslationDictionary> = {
   en: {
     brand: {
       tag: 'RAIDERZ FOREVER',
-      armoryTitle: 'Raiderz Forever Armory',
+      armoryTitle: 'Raiderz Forever',
     },
     common: {
       loadingBoard: 'Loading leaderboard...',
@@ -307,7 +307,7 @@ export const translations: Record<Locale, TranslationDictionary> = {
   tr: {
     brand: {
       tag: 'RAIDERZ FOREVER',
-      armoryTitle: 'Raiderz Forever Armory',
+      armoryTitle: 'Raiderz Forever',
     },
     common: {
       loadingBoard: 'Liste yükleniyor...',
