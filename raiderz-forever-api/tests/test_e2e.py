@@ -189,3 +189,8 @@ def test_weapon_fields_and_no_item_level_lookups(db, monkeypatch):
     assert not any("/data/wow/item/" in p for p in asked)
     assert "itemLevel" not in out[0]
     assert (out[0]["weaponDps"], out[0]["weaponSpeed"], out[0]["weaponDamage"]) == (53.0, 3.3, "140 - 210 Damage")
+
+
+def test_health_accepts_head_for_uptime_monitors(client):
+    assert client.get("/api/forever/health").status_code == 200
+    assert client.head("/api/forever/health").status_code == 200
