@@ -122,7 +122,7 @@
       "Survival": {
         "role": "Melee DPS",
         "priority": [["agility", "intellect"], "crit", "strength", "attack_power"],
-        "caps": { "melee_hit": 8, "expertise": 6.5 }
+        "caps": { "ranged_hit": 8 }
       }
     },
     "Mage": {
@@ -156,7 +156,7 @@
       "Retribution": {
         "role": "Melee DPS",
         "priority": ["spell_power", ["strength", "attack_power"], "intellect", "crit"],
-        "caps": { "melee_hit": 8, "expertise": 6.5 }
+        "caps": { "melee_hit": 8, "expertise": 6.5, "spell_hit": { "cap": 17, "weight": 0.25 } }
       }
     },
     "Priest": {
