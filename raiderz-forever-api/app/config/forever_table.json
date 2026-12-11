@@ -1,0 +1,266 @@
+{
+  "version": 2,
+  "game": "WoW: Forever",
+  "level": 60,
+  "active_patch": "1.60.1.71346",
+  "patches": {
+    "1.60.1.0": { "target_scale": 1.0, "score_scale": 1.0 },
+    "1.60.1.71346": { "target_scale": 1.0, "score_scale": 1.0 }
+  },
+
+  "model": {
+    "stat_share": 0.6,
+    "gear_share": 0.4,
+    "rank_decay": 0.82,
+    "overflow_softness": 0.35,
+    "level_exponent": 1.2,
+    "defense_floor": 0.6,
+    "enchant_share": 0.08,
+    "reference_score": 1000.0
+  },
+
+  "_targets_note": "Reference value per stat for a fully geared level-60 character (ratio 1.0). These are estimates: refresh them from real data with `python -m app.calibrate`.",
+  "targets": {
+    "spell_power": 700,
+    "healing_power": 1200,
+    "attack_power": 1600,
+    "strength": 280,
+    "agility": 300,
+    "intellect": 320,
+    "stamina": 380,
+    "spirit": 220,
+    "mp5": 100,
+    "crit": 25,
+    "haste": 8,
+    "spell_pen": 80,
+    "weapon_dps": 55,
+    "weapon_dps.two_hand": 70,
+    "weapon_dps.one_hand": 42,
+    "weapon_dps.dual_wield": 58,
+    "weapon_dps.ranged": 40,
+    "armor": 8000,
+    "block_chance": 20,
+    "block_value": 120
+  },
+
+  "weapons": {
+    "_note": "Off-hand swings deal half damage in the base game, hence the factor.",
+    "offhand_factor": 0.5
+  },
+
+  "gear": {
+    "target_ilvl": 70,
+    "ilvl_by_quality": {
+      "POOR": 5, "COMMON": 15, "UNCOMMON": 35, "RARE": 50, "EPIC": 66, "LEGENDARY": 80
+    },
+    "slot_weights": {
+      "HEAD": 1.0, "NECK": 0.6, "SHOULDER": 0.8, "BACK": 0.5, "CHEST": 1.0,
+      "WRIST": 0.5, "HANDS": 0.8, "WAIST": 0.7, "LEGS": 1.0, "FEET": 0.7,
+      "FINGER_1": 0.6, "FINGER_2": 0.6, "TRINKET_1": 0.9, "TRINKET_2": 0.9,
+      "MAIN_HAND": 1.5, "OFF_HAND": 0.8, "RANGED": 0.6
+    },
+    "optional_slots": ["OFF_HAND", "RANGED"],
+    "enchantable_slots": ["HEAD", "SHOULDER", "BACK", "CHEST", "WRIST", "HANDS", "LEGS", "FEET", "MAIN_HAND"]
+  },
+
+  "role_profiles": {
+    "Melee DPS": {
+      "role": "Melee DPS",
+      "priority": ["weapon_dps", "attack_power", "strength", "agility", "crit"],
+      "caps": { "melee_hit": 8, "expertise": 6.5 }
+    },
+    "Ranged DPS": {
+      "role": "Ranged DPS",
+      "priority": ["spell_power", "crit", "haste", "intellect", "spirit"],
+      "caps": { "spell_hit": 17 }
+    },
+    "Physical Ranged": {
+      "role": "Ranged DPS",
+      "priority": ["weapon_dps", "attack_power", "agility", "crit"],
+      "caps": { "ranged_hit": 8 }
+    },
+    "Healer": {
+      "role": "Healer",
+      "priority": ["healing_power", "intellect", "mp5", "spirit", "crit"],
+      "caps": {}
+    },
+    "Tank": {
+      "role": "Tank",
+      "priority": ["stamina", "armor", "strength", "agility"],
+      "caps": { "defense": 440, "melee_hit": { "cap": 8, "weight": 0.5 }, "expertise": { "cap": 6.5, "weight": 0.5 } }
+    }
+  },
+
+  "class_defaults": {
+    "Druid": "Ranged DPS",
+    "Hunter": "Physical Ranged",
+    "Mage": "Ranged DPS",
+    "Paladin": "Healer",
+    "Priest": "Healer",
+    "Rogue": "Melee DPS",
+    "Shaman": "Healer",
+    "Warlock": "Ranged DPS",
+    "Warrior": "Melee DPS"
+  },
+
+  "classes": {
+    "Druid": {
+      "Balance": {
+        "role": "Ranged DPS",
+        "priority": ["spell_power", "crit", "haste", "spell_pen", "intellect", "mp5", "spirit"],
+        "caps": { "spell_hit": 17 }
+      },
+      "Feral_DPS": {
+        "role": "Melee DPS",
+        "priority": ["weapon_dps", "agility", "strength", "crit", "haste"],
+        "caps": { "melee_hit": 8, "expertise": 6.5 }
+      },
+      "Feral_Tank": {
+        "role": "Tank",
+        "priority": ["stamina", "armor", "agility", "weapon_dps", "strength", "crit"],
+        "caps": { "defense": 440, "melee_hit": { "cap": 8, "weight": 0.5 }, "expertise": { "cap": 6.5, "weight": 0.5 } }
+      },
+      "Restoration": {
+        "role": "Healer",
+        "priority": ["healing_power", "intellect", "spirit", "mp5", "crit"],
+        "caps": {}
+      }
+    },
+    "Hunter": {
+      "Beast_Mastery": {
+        "role": "Ranged DPS",
+        "priority": ["weapon_dps", "crit", ["agility", "intellect"], "attack_power"],
+        "caps": { "ranged_hit": 8 }
+      },
+      "Marksmanship": {
+        "role": "Ranged DPS",
+        "priority": ["weapon_dps", "crit", ["agility", "intellect"], "attack_power"],
+        "caps": { "ranged_hit": 8 }
+      },
+      "Survival": {
+        "role": "Melee DPS",
+        "priority": [["agility", "intellect"], "crit", "strength", "attack_power"],
+        "caps": { "melee_hit": 8, "expertise": 6.5 }
+      }
+    },
+    "Mage": {
+      "Arcane": {
+        "role": "Ranged DPS",
+        "priority": ["spell_power", "crit", "spell_pen", "haste", "intellect", "spirit", "stamina"],
+        "caps": { "spell_hit": 17 }
+      },
+      "Fire": {
+        "role": "Ranged DPS",
+        "priority": ["spell_power", "crit", "haste", "spell_pen", "intellect", "spirit", "stamina"],
+        "caps": { "spell_hit": 17 }
+      },
+      "Frost": {
+        "role": "Ranged DPS",
+        "priority": ["spell_power", "crit", "haste", "spell_pen", "intellect", "spirit", "stamina"],
+        "caps": { "spell_hit": 17 }
+      }
+    },
+    "Paladin": {
+      "Holy": {
+        "role": "Healer",
+        "priority": ["healing_power", "intellect", "crit", "mp5", "spirit", "haste"],
+        "caps": {}
+      },
+      "Protection": {
+        "role": "Tank",
+        "priority": ["stamina", "spell_power", "block_chance", "crit", "block_value"],
+        "caps": { "defense": 440, "melee_hit": { "cap": 8, "weight": 0.5 }, "expertise": { "cap": 6.5, "weight": 0.5 } }
+      },
+      "Retribution": {
+        "role": "Melee DPS",
+        "priority": ["spell_power", ["strength", "attack_power"], "intellect", "crit"],
+        "caps": { "melee_hit": 8, "expertise": 6.5 }
+      }
+    },
+    "Priest": {
+      "Discipline": {
+        "role": "Healer",
+        "priority": ["healing_power", "mp5", "spirit", "intellect", "crit"],
+        "caps": {}
+      },
+      "Holy": {
+        "role": "Healer",
+        "priority": [["healing_power", "spirit"], "mp5", "intellect", "stamina", "crit"],
+        "caps": {}
+      },
+      "Shadow": {
+        "role": "Ranged DPS",
+        "priority": ["spell_power", "crit", "intellect", "spirit"],
+        "caps": { "spell_hit": 17 }
+      }
+    },
+    "Rogue": {
+      "Assassination": {
+        "role": "Melee DPS",
+        "priority": ["weapon_dps", "agility", "crit", "strength", "stamina"],
+        "caps": { "melee_hit": 8, "expertise": 6.5 }
+      },
+      "Combat": {
+        "role": "Melee DPS",
+        "priority": ["weapon_dps", "agility", "crit", "strength", "stamina"],
+        "caps": { "melee_hit": 8, "expertise": 6.5 }
+      },
+      "Subtlety": {
+        "role": "Melee DPS",
+        "priority": ["weapon_dps", "agility", "crit", "strength"],
+        "caps": { "melee_hit": 8, "expertise": 6.5 }
+      }
+    },
+    "Shaman": {
+      "Elemental": {
+        "role": "Ranged DPS",
+        "priority": ["spell_power", "crit", "intellect", "mp5", "spirit"],
+        "caps": { "spell_hit": 17 }
+      },
+      "Enhancement": {
+        "role": "Melee DPS",
+        "priority": ["weapon_dps", "strength", "intellect", ["crit", "agility"], "spell_power"],
+        "caps": { "melee_hit": 8, "expertise": 6.5, "spell_hit": { "cap": 17, "weight": 0.25 } }
+      },
+      "Restoration": {
+        "role": "Healer",
+        "priority": ["healing_power", "crit", "intellect", "mp5", "spirit"],
+        "caps": {}
+      }
+    },
+    "Warlock": {
+      "Affliction": {
+        "role": "Ranged DPS",
+        "priority": ["spell_power", "spell_pen", "crit", "intellect", "haste", "mp5", "spirit"],
+        "caps": { "spell_hit": 17 }
+      },
+      "Demonology": {
+        "role": "Ranged DPS",
+        "priority": ["spell_power", "spell_pen", "crit", "haste", "intellect", "mp5", "spirit"],
+        "caps": { "spell_hit": 17 }
+      },
+      "Destruction": {
+        "role": "Ranged DPS",
+        "priority": ["spell_pen", "spell_power", "haste", "crit", "intellect"],
+        "caps": { "spell_hit": 17 }
+      }
+    },
+    "Warrior": {
+      "Arms": {
+        "role": "Melee DPS",
+        "priority": ["weapon_dps", "crit", "strength", "haste", "agility"],
+        "caps": { "melee_hit": 8, "expertise": 6.5 }
+      },
+      "Fury": {
+        "role": "Melee DPS",
+        "priority": ["weapon_dps", "crit", "strength", "haste", "agility"],
+        "caps": { "melee_hit": 8, "expertise": 6.5 }
+      },
+      "Protection": {
+        "role": "Tank",
+        "priority": ["stamina", "armor", "crit", "agility", "strength"],
+        "caps": { "defense": 440, "melee_hit": { "cap": 8, "weight": 0.5 }, "expertise": { "cap": 6.5, "weight": 0.5 } }
+      }
+    }
+  }
+}
