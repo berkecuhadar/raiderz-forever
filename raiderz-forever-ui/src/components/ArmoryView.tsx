@@ -780,6 +780,8 @@ export const ArmoryView: React.FC<ArmoryViewProps> = ({
           <Logo size={20} />
           <span>{t.brand.armoryTitle}</span>
           <span>•</span>
+          <span>© {new Date().getFullYear()} Berke Cuhadar</span>
+          <span>•</span>
           <span>
             {t.footer.patchLabel}: {patchVersion}
           </span>
